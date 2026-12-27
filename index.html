@@ -16,7 +16,6 @@
             justify-content: center;
             min-height: 90vh;
         }
-        /* تنسيق شاشة الدخول */
         .login-box {
             background: white;
             padding: 35px 30px;
@@ -61,8 +60,6 @@
             margin-top: 10px;
             display: none;
         }
-
-        /* تنسيق لوحة التحكم بعد الدخول */
         #dashboard {
             display: none;
             width: 100%;
@@ -115,7 +112,6 @@
 </head>
 <body>
 
-    <!-- شاشة تسجيل الدخول -->
     <div class="login-box" id="loginBox">
         <h2>تسجيل الدخول</h2>
         <input type="text" id="username" placeholder="اسم المستخدم" autocomplete="off">
@@ -124,7 +120,6 @@
         <div class="error" id="errorMsg">اسم المستخدم أو كلمة المرور غير صحيحة</div>
     </div>
 
-    <!-- لوحة التحكم والخدمات -->
     <div id="dashboard">
         <div class="header-bar">
             <h1>لوحة التحكم والخدمات</h1>
@@ -132,22 +127,20 @@
         </div>
 
         <div class="grid">
-            <a href="https://github.io" class="card">الخزينة (Treasury)</a>
-            <a href="https://github.io" class="card">السنتر (Center)</a>
-            <a href="https://github.io" class="card">الحساب البنكي (Account Bank)</a>
-            <a href="https://github.io" class="card">القداسات (Mass)</a>
-            <a href="https://github.io" class="card">الحضانة (Nursery)</a>
-            <a href="https://github.io" class="card">الشمامسة (Deacon)</a>
+            <a href="./treasury/" class="card">الخزينة (Treasury)</a>
+            <a href="./center/" class="card">السنتر (Center)</a>
+            <a href="./account-bank/" class="card">الحساب البنكي (Account Bank)</a>
+            <a href="./mass/" class="card">القداسات (Mass)</a>
+            <a href="./nursery/" class="card">الحضانة (Nursery)</a>
+            <a href="./Deacon/" class="card">الشمامسة (Deacon)</a>
         </div>
     </div>
 
     <script>
-        // التحقق لو المستخدم مسجل دخول بالفعل في الجلسة دي
         if (sessionStorage.getItem("isLoggedIn") === "true") {
             showDashboard();
         }
 
-        // السماح بالضغط على Enter للدخول
         document.getElementById("password").addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
                 checkLogin();
